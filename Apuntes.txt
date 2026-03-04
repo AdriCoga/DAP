@@ -1,0 +1,114 @@
+Comandos
+
+	docker run -d --name webserver nginx:latest
+		run: Runea o ejecuta 
+		-d: en segundo plano (detach)
+		--name: nombre del servidor
+		nginx:latest: Basado en nginx la ultima version
+	sudo docker run -d -p 80:80 --name webserver nginx:latest
+		-p redirecciona el puerto 80 de nuestro ordenador al puerto 80 del contenedor
+		sudo lo hace en modo administrador (al menos en podman)
+	docker run -d --name ubn-1 ubuntu tail -f /dev/null
+		tail/head: Nos enseña las primeras o ultimas lineas del comando cmd
+		-f: para no salir de el
+		/dev/null es un agujero negro, es como un bucle while, entonces el contenedor ya empieza levantado
+
+
+Comandos:
+
+
+    attach    Conectarse a un contenedor en ejecución
+    run       Crear y ejecutar un nuevo contenedor a partir de una imagen
+    ps        Ver los contenedores en ejecución
+    stop      Detener un contenedor en ejecución
+    rm        Eliminar un contenedor
+    images    Ver las imágenes disponibles en el sistema
+    pull 	    Descargar una imagen desde un registro de imágenes
+    push      Subir una imagen a un registro de imágenes
+    build     Construir una imagen a partir de un archivo de configuración (Dockerfile)
+    exec      Ejecutar un comando dentro de un contenedor en ejecución
+    network   Crear, conectar y administrar redes de contenedores
+    volume    Crear y administrar volúmenes
+    inspect   Ver información detallada sobre un contenedor, imagen o red
+    system    Ver información detallada del sistema, limpieza, actualizaciones, etc
+
+	docker inspect "nombre"
+	docker images
+	docker image (en singular)
+	docker rm -f "ID"
+	docker ps (-a opcional)
+	docker pull nginx:stable-alpine
+		descarga la imagen stable de alpine de nginx sin crear el contenedor
+	docker build -t actividad2t1 .
+	docker network ls
+	docker network connect
+	docker network inspect "nombre"
+	docker network create "nombre"
+	docker network rm "nombre"
+	docker start "nombre"
+	docker volume ls
+	docker volume create db-data-2
+	docker exec -it "ID" bash
+		-it: Lo hace modo iteractivo, por lo que se engancha y se actualiza todo el momento
+	docker inspect ct-2 | grep IP
+		grep: filtra en el inspect todo que contenga el parametro siguiente
+	docker system prune
+		Elimina todo lo que no se este usando: volumenes imagenes contenedores etc
+	docker logs "ID"
+	docker create (como el run supuestamente)
+
+Para crear volumenes en windows, es importante tener en cuenta que la ruta de windows tiene que ser completa (C:/usuarios/adrian..., mientras que la de linux puede ser normal
+
+IMPORTANTE: Al crear el dockerfile (EN NGINX) tras poner en una carpeta los estaticos, el archivo html debe llamarse index.html, de otra forma debe de entrar en localhost:8080/nombre
+
+Cuando se levanta un contenedor el runtime coloca el contenedor en una red privada virtual con una ip aleatoria (No hay conexion entre nuestra red y la red del contenedor)
+No puede haber dos contenedores escuchando en el mismo puerto
+Para que dos contenedores se conecten entre si por nombre y no por IP, no pueden crearse en la red por defecto
+
+
+Archivo Dockerfile - Comandos
+FROM: Especifica la imagen base a partir de la cual se construirá la nueva imagen. Por ejemplo, FROM ubuntu:18.04 utiliza la imagen de Ubuntu 18.04 como base.
+RUN: Comando o una serie de comandos que se deben ejecutar para configurar la imagen. Por ejemplo, RUN apt-get update && apt-get install -y apache2 instalaría Apache en la imagen.
+COPY: Declara un archivo o un directorio que se debe copiar a la imagen. Por ejemplo, COPY index.html /var/www/html copia el archivo index.html a la carpeta del servidor web en la imagen.
+ENV: Especifica una variable de entorno que se debe establecer en la imagen. Por ejemplo, ENV APACHE_RUN_USER www-data establece la variable de entorno APACHE_RUN_USER en la imagen.
+EXPOSE: Indica los puertos que se deben exponer desde la imagen. Por ejemplo, EXPOSE 80 expone el puerto 80 en la imagen. Meramente informativo.
+CMD: Establece el comando que se debe ejecutar cuando se inicia un contenedor a partir de la imagen. Por ejemplo, CMD ["/usr/sbin/apache2ctl", "-D", "FOREGROUND"] ejecuta Apache en el foreground cuando se inicia el contenedor.
+ENTRYPOINT: Define el comando que se debe ejecutar cuando se inicia un contenedor a partir de la imagen. Se escribe como CMD.
+LABEL: Etiquetas que se deben agregar a la imagen. Por ejemplo, LABEL maintainer="John Doe <johndoe@example.com>" agrega una etiqueta de mantenedor a la imagen.
+USER: Usuario con el que se ejecutarán los comandos en la imagen. Por ejemplo, USER root establece el usuario root como el usuario con el que se ejecutan los comandos en la imagen.
+
+
+IMPORTANTE EN DOCKER-COMPOSE
+Motor	Puerto interno
+MySQL			3306
+PostgreSQL	5432
+
+
+TEMA 1.
+Actividad 2.
+Creamos una carpeta con los estaticos (llamado index.html el html)
+Hacemos el dockerfile sencillo
+En docker ejecutamos los siguientes comandos
+	:/mnt/d/curso 25-26/DAP/Tema 1/Actividad 2$ docker build -t ia2t1 .
+	:/mnt/d/curso 25-26/DAP/Tema 1/Actividad 2$ docker run -d --name A2T1 -p 8080:80 ia2t1
+
+
+PGDATA en postgres para ver como crear los volumenes segun la version
+	For 18 it is /var/lib/postgresql/18/docker
+	PostgreSQL 17 and below) Mount the data volume at /var/lib/postgresql/data
+	
+
+	--Tareas para hacer--
+	Conectar una BBDD a un contenedor con un volumen y ver que lo que se crea en la BBDD se almacena en el contenedor.
+	
+
+	Martes pre examen
+		Hacer las actividades 5 y 6
+		Hacer la tarea 2
+		Leer apuntes y hacerlos en limpio
+		Revisar docker-compose
+		Revisar github actions
+		Revisar github/dockerhub account
+		Apuntarme como logear con vs code
+		
+

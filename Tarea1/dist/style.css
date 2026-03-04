@@ -1,0 +1,302 @@
+header {
+    background: white;
+}
+
+.navbar-brand {
+    letter-spacing: 2px;
+}
+
+.nav-link {
+    text-transform: uppercase;
+    margin-left: 15px;
+}
+
+.nav-link:hover {
+    color: green;
+    /* color acento opcional */
+}
+
+.hero {
+    height: 100vh;
+    width: 100vw;
+    background-color: black;
+    color: white;
+    padding-top: 80px;
+}
+
+.hero h1 {
+    letter-spacing: 4px;
+}
+
+.hero p {
+    opacity: 0.7;
+    font-size: 1.2rem
+}
+
+.services {
+    background: #111;
+    color: white;
+}
+
+.service-img {
+    transition: transform 0.3s ease, opacity 0.3s;
+    cursor: pointer;
+}
+
+.service-img:hover {
+    transform: scale(1.05);
+    opacity: 0.85;
+}
+
+.portfolio {
+    background: #000;
+    color: white;
+}
+
+.portfolio h2 {
+    letter-spacing: 2px;
+}
+
+.portfolio-item {
+    overflow: hidden;
+    border-radius: 10px;
+}
+
+.portfolio-item img {
+    transition: transform 0.4s ease;
+    width: 100%;
+    height: auto;
+}
+
+.portfolio-item:hover img {
+    transform: scale(1.1);
+    /* Pequeño zoom al hacer hover */
+}
+
+.footer {
+    background: #111;
+}
+
+.footer-link {
+    color: #bbb;
+    text-decoration: none;
+    transition: color 0.3s;
+}
+
+.footer-link:hover {
+    color: white;
+}
+
+.footer-social {
+    color: #bbb;
+    text-decoration: none;
+    transition: color 0.3s;
+}
+
+.footer-social:hover {
+    color: white;
+}
+
+
+/*
+⭐1. SISTEMA DE COLUMNAS (GRID)
+🔵 col-md-4
+
+Bootstrap divide el ancho en 12 columnas.
+
+col-md-4 significa:
+
+En pantallas medianas (md, tablets ≥768px), ocupa 4 de 12 columnas
+
+→ Es decir: 3 columnas por fila
+
+En móvil se comporta como col-12 por defecto → ocupa toda la fila.
+
+
+⭐ 2. ESPACIADOS (margin y padding)
+
+Bootstrap usa este patrón:
+
+[m|p][lugar]-[tamaño]
+
+
+m = margin
+
+p = padding
+
+t = top
+
+b = bottom
+
+s = start (left)
+
+e = end (right)
+
+x = izquierda + derecha
+
+y = arriba + abajo
+
+0 a 5 = tamaño (de 0 a muy grande)
+🔵 mb-3
+
+Margin Bottom (abajo) tamaño 3
+→ separa elementos verticalmente.
+
+🔵 mt-3
+
+Margin Top tamaño 3
+→ espacio arriba.
+
+🔵 me-3
+
+Margin End tamaño 3
+→ espacio a la derecha (en idiomas LTR).
+
+🔵 py-5
+
+Padding vertical (arriba y abajo) tamaño 5
+→ Se usa para dar aire a secciones.
+
+🔵 g-4
+
+Gap entre columnas o filas tamaño 4
+→ separa tarjetas en un grid de forma uniforme.
+
+⭐ 3. DISPLAY FLEX Y PROPIEDADES DE FLEXBOX
+
+Bootstrap tiene utilidades predefinidas para Flexbox.
+
+🔵 d-flex
+
+Habilita display: flex en ese elemento.
+
+Sirve para:
+
+Centrar
+
+Alinear
+
+Distribuir contenido
+
+🔵 justify-content-center
+
+Alinea el CONTENIDO horizontalmente al centro.
+
+Equivale a CSS:
+
+justify-content: center;
+
+🔵 align-items-center
+
+Alinea verticalmente al centro (en un contenedor con flex).
+
+Es el complemento perfecto del anterior.
+
+🔵 text-center
+
+Centra el texto dentro del elemento
+Equivale a:
+
+text-align: center;
+
+⭐ 4. UTILIDADES DE TEXTO Y TIPOGRAFÍA
+🔵 fw-bold
+
+La fuente se vuelve en negrita
+→ "font-weight: bold".
+
+🔵 display-1
+
+Fuente muy grande para títulos importantes.
+Bootstrap incluye display-1 hasta display-6.
+
+⭐ 5. UTILIDADES PARA IMÁGENES
+🔵 img-fluid
+
+Hace que la imagen sea responsive:
+
+max-width: 100%;
+height: auto;
+
+
+Es obligatorio para que no salgan desbordadas.
+
+⭐ 6. UTILIDADES DE COLORES
+🔵 text-light
+
+Vuelve el texto blanco claro.
+
+🔵 border-secondary
+
+Crea una línea o borde gris clarito.
+
+⭐ 7. UTILIDADES DE LISTAS
+🔵 list-unstyled
+
+Quita los puntos de las listas:
+
+list-style: none;
+padding-left: 0;
+
+
+Muy útil en footers.
+
+⭐ 8. UTILIDADES PARA OCULTAR EN MOBILE
+🔵 d-none d-md-block
+
+Oculta en móvil, muestra en pantallas medianas.
+
+En móvil → display: none
+
+En PC/tablet → display: block
+
+Muy usado en carousels y footers.
+
+⭐ 9. UTILIDADES DE BARRA DE NAVEGACIÓN
+
+(Todas cuando usamos el header)
+
+🔵 navbar
+
+Convierte un div/nav en menú.
+
+🔵 navbar-expand-lg
+
+Barra collapsable
+→ En pantallas pequeñas se hace hamburguesa.
+
+🔵 navbar-dark
+
+Texto blanco en el navbar.
+
+🔵 bg-dark
+
+Fondo negro (o casi negro) en el navbar.
+
+⭐ 10. UTILIDADES DE BOTONES Y ENLACES
+
+Aunque no hicimos muchos:
+
+🔵 btn
+
+Da estilo a botón.
+
+🔵 btn-primary
+
+Botón azul.
+
+⭐ 11. CLEARFIX
+
+Aunque no lo usamos, te lo explico por si te cae en examen.
+
+🔵 clearfix
+
+Sirve para “limpiar floats”.
+
+Si usas elementos flotantes (float-start, float-end), Bootstrap puede necesitar un clearfix para que el contenedor no colapse.
+
+Pero ACTUALMENTE ya casi no se usa, porque:
+
+Flexbox lo ha reemplazado
+
+Grid también

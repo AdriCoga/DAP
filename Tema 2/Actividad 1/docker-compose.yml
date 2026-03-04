@@ -1,0 +1,16 @@
+version: '3'
+services:
+  db:
+    image: mysql:latest
+    ports:
+      - "33066:3306"
+    volumes:
+      - "./mysql.conf:/etc/mysql/conf.d/mysql.cnf"
+    networks:
+      - app
+    environment:
+      MYSQL_ROOT_PASSWORD: example
+
+networks:
+  app:
+    driver: bridge

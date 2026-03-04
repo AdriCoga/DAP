@@ -1,0 +1,2 @@
+FROM httpd:alpine3.23
+COPY ./dist/ /usr/local/apache2/htdocs/

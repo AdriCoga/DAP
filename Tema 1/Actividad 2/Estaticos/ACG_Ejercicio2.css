@@ -1,0 +1,48 @@
+h1 {
+    font-size: 26px;
+    /* Tamaño de fuente en pixels */
+    font-family: sans-serif;
+    /* Familia de fuente. No se emplea una específica por si el usuario no la tuviera disponible */
+    text-transform: uppercase;
+    /* Todo el texto en mayúsculas */
+    font-style: italic;
+    /* Todo el texto en cursiva */
+    color: rgb(16, 168, 180);
+    border-top: 10px solid rgb(16, 168, 180);
+}
+
+h2 {
+    font-size: 40px;
+    font-family: sans-serif;
+    color: rgb(16, 168, 180);
+}
+
+h3 {
+    font-size: 30px;
+    font-family: sans-serif;
+    color: rgb(16, 168, 180);
+}
+
+h4 {
+    border-top: 10px solid rgb(16, 168, 180);
+    font-size: 20px;
+    font-family: sans-serif;
+    text-transform: uppercase;
+    text-align: center;
+    width: 50%;
+    margin: 0 auto;
+    padding-top: 10px;
+}
+
+
+p {
+    font-size: 22px;
+    font-family: sans-serif;
+    line-height: 1.5;
+    /* Altura del espaciado entre líneas. 1.5 veces el tamaño de la fuente, es decir 33px */
+}
+
+li {
+    font-size: 29px;
+    font-family: sans-serif;
+}

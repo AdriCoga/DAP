@@ -1,0 +1,22 @@
+services:
+  airlines-db:
+    build: .
+    container_name: airlines-db
+    restart: unless-stopped
+    volumes:
+      - airlines-db-data:/var/lib/postgresql/data
+    networks:
+      - airlines-net
+    ports:
+      - 5432:5432
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+
+volumes:
+  airlines-db-data:
+    driver: local
+
+networks:
+  airlines-net:
+    driver: bridge
