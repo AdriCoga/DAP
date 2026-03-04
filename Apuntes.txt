@@ -111,4 +111,18 @@ PGDATA en postgres para ver como crear los volumenes segun la version
 		Revisar github/dockerhub account
 		Apuntarme como logear con vs code
 		
+Si tengo problemas para hacer push en github
+Abre Administrador de Credenciales
 
+Busca entradas que digan github.com
+
+Elimínalas
+
+Intenta hacer push otra vez
+
+Inicia sesión con la cuenta correcta
+
+
+Revisar 
+git config --global user.name
+git config --global user.email
